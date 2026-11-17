@@ -429,3 +429,19 @@ test('共有リンク: 同じ席の並び・名簿・条件・くじ番号なら
   const b = C.solve({ layout: s.layout, people, cons, seed: s.seed });
   assert.deepEqual(a.assign, b.assign);
 });
+
+test('保存が空で開いたときの 1 つ目: 番号だけの名簿（既定の人数）と既定の席の並びで、同じ seed なら同じ席順（Q-307）', () => {
+  const g = C.firstGroup('g1', '1');
+  assert.equal(g.numbers, true);
+  assert.equal(g.count, C.newGroup('g0', '0').count);
+  assert.deepEqual(g.layout, C.defaultLayout());
+  assert.deepEqual(g.cons, C.defaultCons());
+  const run = (seed) => C.solve({ layout: g.layout, people: C.numberPeople(g.count), cons: g.cons, prev: null, seed });
+  const a = run(12345), b = run(12345);
+  assert.equal(a.ok, true);
+  assert.equal(Object.keys(a.byName).length, g.count);
+  assert.deepEqual(a.byName, b.byName);
+  assert.notDeepEqual(run(12346).byName, a.byName);
+  // 保存してある「名前を入れる」のグループは、読み直しても番号だけにならない
+  assert.equal(C.normalizeGroup(C.newGroup('g2', '2')).numbers, false);
+});

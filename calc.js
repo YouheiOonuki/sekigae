@@ -924,6 +924,12 @@
   function newGroup(id, name) {
     return { id: id, name: name, layout: defaultLayout(), numbers: false, count: 30, names: '', cons: defaultCons(), history: [], last: null };
   }
+  /** 保存が空の端末で開いたときの 1 つ目: 番号だけの名簿（既定の人数）で、何も入れずに「席替えする」1 回で決まる（Q-307） */
+  function firstGroup(id, name) {
+    var g = newGroup(id, name);
+    g.numbers = true;
+    return g;
+  }
   function normalizeGroup(g, i) {
     g = g && typeof g === 'object' ? g : {};
     // 席順 1 つ分（履歴・最後に決めた席）: { at, seed, layout, assign: {名前: 席のキー} }。同じ席に 2 人は入れない
@@ -998,7 +1004,7 @@
     defaultCons: defaultCons, normalizeCons: normalizeCons, previousInfo: previousInfo, sameShape: sameShape,
     solve: solve, checkAssign: checkAssign, editBoard: editBoard, pairKey: pairKey, seatPlace: seatPlace, classGrid: classGrid, revealOrder: revealOrder,
     encodeShare: encodeShare, decodeShare: decodeShare,
-    newGroup: newGroup, normalizeGroup: normalizeGroup, normalizeData: normalizeData, addHistory: addHistory,
+    newGroup: newGroup, firstGroup: firstGroup, normalizeGroup: normalizeGroup, normalizeData: normalizeData, addHistory: addHistory,
     backupFileName: backupFileName, buildBackup: buildBackup, parseBackup: parseBackup,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
