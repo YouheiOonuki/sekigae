@@ -41,7 +41,7 @@
   // ---------------------------------------------------------------
   var data = C.normalizeData(store.get('data', null));
   if (!data.groups.length) {
-    data.groups.push(C.newGroup(newId(), U.groupDefault(1)));
+    data.groups.push(C.firstGroup(newId(), U.groupDefault(1)));
     data.current = data.groups[0].id;
   }
   var sharedGroup = null;          // 共有リンクで開いたとき（「保存する」まで、この端末のデータは書きかえない）
