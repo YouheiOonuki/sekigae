@@ -220,7 +220,7 @@
     if (data.groups.length >= C.LIMITS.groups) { alert(U.groupLimit); return; }
     var name = prompt(U.groupNew, U.groupDefault(data.groups.length + 1));
     if (name === null) return;
-    var g = C.newGroup(newId(), String(name).trim().slice(0, 30) || U.groupDefault(data.groups.length + 1));
+    var g = C.newGroup(newId(), String(name).trim().slice(0, C.LIMITS.groupName) || U.groupDefault(data.groups.length + 1));
     g.layout = C.normalizeLayout(group().layout);     // 席の並びは今のものを引き継ぐ（同じ学校・同じ店のことが多い）
     data.groups.push(g);
     data.current = g.id;
@@ -232,7 +232,7 @@
     var g = group();
     var name = prompt(U.groupRenamePrompt, g.name);
     if (name === null) return;
-    g.name = String(name).trim().slice(0, 30);
+    g.name = String(name).trim().slice(0, C.LIMITS.groupName);
     save();
     renderGroups();
     renderPrint();
@@ -311,7 +311,7 @@
     L.party.tables.forEach(function (t, i) {
       var li = el('li', 'table-row');
       var name = el('input');
-      name.type = 'text'; name.value = t.name; name.maxLength = 12;
+      name.type = 'text'; name.value = t.name; name.maxLength = C.LIMITS.tableName;
       name.setAttribute('aria-label', U.tableName + ' ' + (i + 1));
       name.addEventListener('change', function () { var v = this.value; setLayout(function (l) { l.party.tables[i].name = v.trim() || C.tableNameAt(i); }); });
       var seats = el('select');
@@ -364,7 +364,7 @@
   });
   var namesTimer = null;
   $('names').addEventListener('input', function () {
-    group().names = this.value.slice(0, 20000);
+    group().names = this.value.slice(0, C.LIMITS.namesChars);
     save();
     renderPeopleSummary();
     clearTimeout(namesTimer);
@@ -1099,7 +1099,7 @@
     var credit = $('print-credit').checked;
     function footer(sheet) { if (credit) sheet.appendChild(el('div', 'p-credit', U.credit)); }
     if (kind === 'slips') {
-      var seats = C.buildSeats(L), per = 40;
+      var seats = C.buildSeats(L), per = C.SLIPS_PER_SHEET;
       for (var i = 0; i < seats.length; i += per) {
         var sheet = el('div', 'sheet slips');
         var grid = el('div', 'slip-grid');
@@ -1137,7 +1137,7 @@
   function savePrintPrefs() {
     var pr = store.get('print', {}) || {};
     var titles = pr.titles && typeof pr.titles === 'object' ? pr.titles : {};
-    if (!sharedGroup) titles[group().id] = $('print-title').value.slice(0, 40);
+    if (!sharedGroup) titles[group().id] = $('print-title').value.slice(0, C.LIMITS.printTitle);
     store.set('print', { kind: $('print-kind').value, credit: $('print-credit').checked, titles: titles });
   }
   $('print-kind').addEventListener('change', function () { savePrintPrefs(); renderPrint(); });
@@ -1267,7 +1267,7 @@
     renderLayout();
     renderPeople();
     var pr = store.get('print', {}) || {};
-    $('print-title').value = !sharedGroup && pr.titles && typeof pr.titles[group().id] === 'string' ? pr.titles[group().id].slice(0, 40) : '';
+    $('print-title').value = !sharedGroup && pr.titles && typeof pr.titles[group().id] === 'string' ? pr.titles[group().id].slice(0, C.LIMITS.printTitle) : '';
     renderCons();
     renderResult();
     renderHistory();

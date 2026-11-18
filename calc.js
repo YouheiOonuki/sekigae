@@ -68,7 +68,9 @@
   function oneOf(v, list, dflt) { return list.indexOf(v) >= 0 ? v : dflt; }
   var SEAT_KEY = /^\d{1,3}-\d{1,3}(-\d{1,3})?$/;
 
-  var LIMITS = { cols: 12, rows: 10, tables: 20, tableSeats: 16, people: 300, history: 10, groups: 30, nameLen: 30 };
+  // 範囲の数の芯。index.html の属性・使い方の文・text.js の文は直書きで、tests/ranges.test.js がここと突き合わせる（Q-422）
+  var LIMITS = { cols: 12, rows: 10, tables: 20, tableSeats: 16, people: 300, history: 10, groups: 30, nameLen: 30, groupName: 30, tableName: 12, printTitle: 40, namesChars: 20000 };
+  var SLIPS_PER_SHEET = 40;   // くじ用紙 1 枚に並べる数
   var MODES = ['class', 'party'];
   var SCOPES = ['side', 'cross', 'around', 'table'];
 
@@ -102,7 +104,7 @@
     var p = o.party && typeof o.party === 'object' ? o.party : {};
     var tables = (Array.isArray(p.tables) ? p.tables : []).slice(0, LIMITS.tables).map(function (t, i) {
       t = t && typeof t === 'object' ? t : {};
-      return { name: str(t.name, 12) || tableNameAt(i), seats: intIn(t.seats, 1, LIMITS.tableSeats, 6) };
+      return { name: str(t.name, LIMITS.tableName) || tableNameAt(i), seats: intIn(t.seats, 1, LIMITS.tableSeats, 6) };
     });
     if (!tables.length) tables = d.party.tables;
     return {
@@ -945,11 +947,11 @@
     var hist = (Array.isArray(g.history) ? g.history : []).slice(0, LIMITS.history).map(entry).filter(Boolean);
     return {
       id: str(g.id, 20).replace(/[^A-Za-z0-9_-]/g, '') || 'g' + (i || 0),
-      name: str(g.name, 30),
+      name: str(g.name, LIMITS.groupName),
       layout: normalizeLayout(g.layout),
       numbers: !!g.numbers,
       count: intIn(g.count, 1, LIMITS.people, 30),
-      names: String(g.names == null ? '' : g.names).slice(0, 20000),
+      names: String(g.names == null ? '' : g.names).slice(0, LIMITS.namesChars),
       cons: normalizeCons(g.cons),
       history: hist,
       last: entry(g.last),
@@ -998,7 +1000,7 @@
   }
 
   var api = {
-    LIMITS: LIMITS, makeRng: makeRng, seedLabel: seedLabel, parseSeedLabel: parseSeedLabel,
+    LIMITS: LIMITS, SLIPS_PER_SHEET: SLIPS_PER_SHEET, makeRng: makeRng, seedLabel: seedLabel, parseSeedLabel: parseSeedLabel,
     defaultLayout: defaultLayout, normalizeLayout: normalizeLayout, tableNameAt: tableNameAt, buildSeats: buildSeats, neighbors: neighbors,
     parsePeople: parsePeople, numberPeople: numberPeople, peopleToText: peopleToText,
     defaultCons: defaultCons, normalizeCons: normalizeCons, previousInfo: previousInfo, sameShape: sameShape,
