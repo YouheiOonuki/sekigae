@@ -923,6 +923,8 @@
   // 保存するデータ（クラス・グループごと）
   //   { current: id, groups: [{ id, name, layout, numbers, count, names, cons, history: [{at, seed, layout, assign}], last（いま出ている席順） }] }
   // ---------------------------------------------------------------
+  /** クラス・グループが上限に届いているか。届いていれば「新しく作る」「この端末に保存する」は足さずに、画面の中に text.js の groupLimit を出す（D578） */
+  function groupsFull(n) { return n >= LIMITS.groups; }
   function newGroup(id, name) {
     return { id: id, name: name, layout: defaultLayout(), numbers: false, count: 30, names: '', cons: defaultCons(), history: [], last: null };
   }
@@ -1006,7 +1008,7 @@
     defaultCons: defaultCons, normalizeCons: normalizeCons, previousInfo: previousInfo, sameShape: sameShape,
     solve: solve, checkAssign: checkAssign, editBoard: editBoard, pairKey: pairKey, seatPlace: seatPlace, classGrid: classGrid, revealOrder: revealOrder,
     encodeShare: encodeShare, decodeShare: decodeShare,
-    newGroup: newGroup, firstGroup: firstGroup, normalizeGroup: normalizeGroup, normalizeData: normalizeData, addHistory: addHistory,
+    groupsFull: groupsFull, newGroup: newGroup, firstGroup: firstGroup, normalizeGroup: normalizeGroup, normalizeData: normalizeData, addHistory: addHistory,
     backupFileName: backupFileName, buildBackup: buildBackup, parseBackup: parseBackup,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
