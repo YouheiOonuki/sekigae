@@ -1,0 +1,11 @@
+{
+  "src": "reset-storage.js",
+  "prefixes": [
+    "sekigae_"
+  ],
+  "legacy": [],
+  "pagePrefixes": {},
+  "pageLegacy": {},
+  "inline": [],
+  "skipDirs": []
+}
