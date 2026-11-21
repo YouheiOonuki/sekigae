@@ -209,6 +209,14 @@
     sel.value = group().id;
     sel.disabled = !!sharedGroup;
     $('group-new').disabled = $('group-rename').disabled = $('group-delete').disabled = !!sharedGroup;
+    if (!C.groupsFull(data.groups.length)) { limitMsg('group-limit', false); limitMsg('shared-limit', false); }   // 削除して上限を外れたら消す
+  }
+  // 上限の知らせ（D578）: 押したボタンの行のすぐ後の p.field-error に出す。on で出し、外れたら空にして hidden。返り値は on
+  function limitMsg(id, on) {
+    var p = $(id);
+    p.textContent = on ? U.groupLimit : '';
+    p.hidden = !on;
+    return on;
   }
   $('group').addEventListener('change', function () {
     data.current = this.value;
@@ -217,7 +225,7 @@
     renderAll();
   });
   $('group-new').addEventListener('click', function () {
-    if (data.groups.length >= C.LIMITS.groups) { alert(U.groupLimit); return; }
+    if (limitMsg('group-limit', C.groupsFull(data.groups.length))) return;
     var name = prompt(U.groupNew, U.groupDefault(data.groups.length + 1));
     if (name === null) return;
     var g = C.newGroup(newId(), String(name).trim().slice(0, C.LIMITS.groupName) || U.groupDefault(data.groups.length + 1));
@@ -1251,7 +1259,7 @@
   }
   $('shared-save').addEventListener('click', function () {
     if (!sharedGroup) return;
-    if (data.groups.length >= C.LIMITS.groups) { alert(U.groupLimit); return; }
+    if (limitMsg('shared-limit', C.groupsFull(data.groups.length))) return;
     data.groups.push(sharedGroup);
     data.current = sharedGroup.id;
     sharedGroup = null;
