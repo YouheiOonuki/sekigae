@@ -116,7 +116,7 @@
       groupDefault: function (n) { return 'クラス ' + n; },
       groupNew: '新しいクラス・グループの名前',
       groupRenamePrompt: 'クラス・グループの名前',
-      groupDeleteConfirm: function (name) { return '「' + name + '」を削除します。名簿・条件・これまでの席の記録も消えます。よろしいですか？'; },
+      groupDeleteConfirm: function (name) { return '「' + name + '」を削除します。名簿・条件・これまでの席の記録も消えます。元に戻せません。よろしいですか？'; },
       groupLimit: 'クラス・グループは 30 個までです。使わないものを削除してください。',
       unnamed: '（名前なし）',
       people: function (n, seats) { return n + ' 人 ／ 席 ' + seats + ' 席' + (n > seats ? '（' + (n - seats) + ' 席たりません）' : n < seats ? '（' + (seats - n) + ' 席あまります）' : ''); },
