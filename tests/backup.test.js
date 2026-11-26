@@ -1,15 +1,44 @@
-// バックアップファイル（書き出し・読み込み）のテスト: node --test tests/*.test.js
-// README「ツールを追加するとき」20（決定 D31）
+// バックアップファイル（書き出し・読み込み）の形のテスト（README「ツールを追加するとき」20・決定 D31。yorozu-plans ROADMAP 7.256・7.271）。
+// 正本は youheioonuki.github.io の tools/common/backup.test.js。このファイルは repo の値を持たない。
+// repo の値は、同じフォルダの backup.values.json だけが持つ:
+//   module   … backupFileName・buildBackup・parseBackup を出すファイル（repo の最上位から）
+//   tool     … ツール名（ファイルの名前と、ファイルの中の tool）
+//   data     … 書き出す中身の見本
+//   required … 読み込むとき data に無ければ断る名前
+//   errors   … 断ったときの返し方。"message"（既定。r.error に画面の文）か "code"（r.code に理由の名前。画面の文は text.js が作る）
+// 正規化（normalize〜）など repo だけの確かめは、同じフォルダの別のテストに置く。
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { backupFileName, buildBackup, parseBackup, normalizeData, newGroup, addHistory } = require('../calc.js');
-const TEXT = require('../text.js');
-// 画面に出す文は text.js（TEXT.backup）。calc.js は code を返す
-const msg = (r) => TEXT.backup(r);
+const fs = require('node:fs');
+const path = require('node:path');
 
-const TOOL = 'sekigae';
-const DATA = { data: { current: 'g1', groups: [newGroup('g1', '3年2組')] } };
-const REQUIRED = ['data'];
+const ROOT = path.join(__dirname, '..');
+const V = JSON.parse(fs.readFileSync(path.join(__dirname, 'backup.values.json'), 'utf8'));
+const KEYS = ['module', 'tool', 'data', 'required', 'errors'];
+const { backupFileName, buildBackup, parseBackup } = require(path.join(ROOT, V.module));
+const TOOL = V.tool;
+const DATA = V.data;
+const REQUIRED = V.required;
+const BY_CODE = V.errors === 'code';
+
+// 断ったか。message は画面の文の型、code は理由の名前（どちらも省けば、空でない何かがあればよい）
+function refused(r, message, code, label) {
+  assert.equal(r.ok, false, label);
+  if (BY_CODE) {
+    if (code) assert.equal(r.code, code, label);
+    else assert.ok(typeof r.code === 'string' && r.code.length > 0, label);
+  } else if (message) assert.match(r.error, message, label);
+  else assert.ok(typeof r.error === 'string' && r.error.length > 0, label);
+}
+
+test('値のファイルは決まった名前だけを、決まった形で持つ', () => {
+  for (const k of Object.keys(V)) assert.ok(KEYS.includes(k), `backup.values.json の名前 ${k}`);
+  assert.ok(typeof V.module === 'string' && V.module, 'module');
+  assert.ok(typeof TOOL === 'string' && TOOL, 'tool');
+  assert.ok(DATA && typeof DATA === 'object' && !Array.isArray(DATA), 'data');
+  assert.ok(Array.isArray(REQUIRED) && REQUIRED.length && REQUIRED.every((k) => k in DATA), 'required は data の名前');
+  assert.ok(V.errors === undefined || ['message', 'code'].includes(V.errors), 'errors');
+});
 
 test('backupFileName: <ツール名>-backup-YYYYMMDD.json（端末の日付）', () => {
   assert.equal(backupFileName(TOOL, new Date(2026, 8, 24, 23, 59)), TOOL + '-backup-20260924.json');
@@ -33,15 +62,13 @@ test('parseBackup: 書き出したファイルはそのまま読める', () => {
 
 test('parseBackup: ほかのツールのファイルは断る', () => {
   const r = parseBackup(JSON.stringify(buildBackup('other-tool', DATA)), TOOL, REQUIRED);
-  assert.equal(r.ok, false);
-  assert.match(msg(r), /ほかのツール（other-tool）/);
+  refused(r, /ほかのツール（other-tool）/, 'otherTool');
+  if (BY_CODE) assert.equal(r.tool, 'other-tool');
 });
 
 test('parseBackup: 壊れた JSON・JSON でないものは断る', () => {
   for (const text of ['{"tool": "' + TOOL, '', 'こんにちは', 'null', '[]', '123']) {
-    const r = parseBackup(text, TOOL, REQUIRED);
-    assert.equal(r.ok, false, text);
-    assert.match(msg(r), /読み取れませんでした/);
+    refused(parseBackup(text, TOOL, REQUIRED), /読み取れませんでした/, 'unreadable', text);
   }
 });
 
@@ -60,40 +87,10 @@ test('parseBackup: 項目が欠けている・形が違うものは断る', () =
     delete data[k];
     cases.push(Object.assign({}, ok, { data }));
   });
-  cases.forEach((c, i) => {
-    const r = parseBackup(JSON.stringify(c), TOOL, REQUIRED);
-    assert.equal(r.ok, false, 'case ' + i);
-    assert.ok(typeof r.code === 'string' && msg(r).length > 0);
-  });
+  cases.forEach((c, i) => refused(parseBackup(JSON.stringify(c), TOOL, REQUIRED), null, null, 'case ' + i));
 });
 
 test('parseBackup: 新しい版の形式は、その旨を伝えて断る', () => {
   const r = parseBackup(JSON.stringify(Object.assign(buildBackup(TOOL, DATA), { version: 2 })), TOOL, REQUIRED);
-  assert.equal(r.ok, false);
-  assert.match(msg(r), /新しい版/);
-});
-
-test('書き出し → 読み込み → normalizeData で、クラス・名簿・条件・記録が元どおり', () => {
-  const g = newGroup('g1', '3年2組');
-  g.names = '青木,男\n井上,女\n上田';
-  g.cons.fixed = [{ p: '青木', seat: '0-0' }];
-  g.cons.ng = [['井上', '上田']];
-  g.history = addHistory([], { at: '9/24 10:00', seed: 42, layout: g.layout, byName: { 青木: '0-0', 井上: '0-1', 上田: '1-0' } });
-  g.last = { at: '9/24 10:00', seed: 42, layout: g.layout, assign: { 青木: '0-0', 井上: '0-1', 上田: '1-0' } };
-  const data = normalizeData({ current: 'g1', groups: [g] });
-  const text = JSON.stringify(buildBackup(TOOL, { data }), null, 2);
-  const r = parseBackup(text, TOOL, REQUIRED);
-  assert.equal(r.ok, true);
-  assert.deepEqual(normalizeData(r.data.data), data);
-});
-
-test('normalizeData: 壊れた中身は正規化で落とす（同じ席に 2 人・変な席のキー・長すぎる名前）', () => {
-  const d = normalizeData({ current: 'nope', groups: [{ id: 'a b<script>', name: 'x'.repeat(100), history: [{ assign: { A: '0-0', B: '0-0', C: 'zzz' } }], last: 'bad' }, null] });
-  assert.equal(d.groups.length, 2);
-  assert.equal(d.current, d.groups[0].id);
-  assert.match(d.groups[0].id, /^[A-Za-z0-9_-]+$/);
-  assert.equal(d.groups[0].name.length, 30);
-  assert.deepEqual(d.groups[0].history[0].assign, { A: '0-0' });
-  assert.equal(d.groups[0].last, null);
-  assert.notEqual(d.groups[0].id, d.groups[1].id);
+  refused(r, /新しい版/, 'newer');
 });
