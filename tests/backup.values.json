@@ -1,0 +1,60 @@
+{
+  "module": "calc.js",
+  "tool": "sekigae",
+  "data": {
+    "data": {
+      "current": "g1",
+      "groups": [
+        {
+          "id": "g1",
+          "name": "3年2組",
+          "layout": {
+            "mode": "class",
+            "cls": {
+              "cols": 6,
+              "rows": 6,
+              "off": [],
+              "pairs": true,
+              "desk": "top"
+            },
+            "party": {
+              "tables": [
+                {
+                  "name": "A",
+                  "seats": 6
+                },
+                {
+                  "name": "B",
+                  "seats": 6
+                },
+                {
+                  "name": "C",
+                  "seats": 6
+                }
+              ]
+            }
+          },
+          "numbers": false,
+          "count": 30,
+          "names": "",
+          "cons": {
+            "pins": [],
+            "zone": [],
+            "pairs": [],
+            "ngScope": "cross",
+            "avoidSeat": true,
+            "avoidNeighbor": true,
+            "gender": false,
+            "emptyBack": true
+          },
+          "history": [],
+          "last": null
+        }
+      ]
+    }
+  },
+  "required": [
+    "data"
+  ],
+  "errors": "code"
+}
