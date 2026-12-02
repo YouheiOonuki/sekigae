@@ -1,5 +1,6 @@
 'use strict';
-// 型 A（yorozu-plans D992・Q-1201）: <main> の最初の段落は答えの文。今の最初の段落（「▶ …」のリンク）は字を変えずにその後ろ。
+// 型 A: <main> の最初の段落は答えの文。今の最初の段落（「▶ …」のリンク）は字を変えずにその後ろ。
+// 足した回: yorozu-plans D992・Q-1201
 // title・description・h1 は変えない（このテストは見ない。字は行のまま）
 const test = require('node:test');
 const assert = require('node:assert/strict');
