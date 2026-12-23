@@ -18,7 +18,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#eef0f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15191d" media="(prefers-color-scheme: dark)">
 
   <script type="application/ld+json">
@@ -42,15 +42,27 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./skin-v3.css">
 </head>
 <body class="tool-page">
 
-  <header class="app-header">
-    <h1>席替え・座席表の作成</h1>
-    <p class="subtitle">席をタップして人を置き、残りは条件つきのくじで決めます。教室にも宴会にも。</p>
+  <header class="v3-head">
+    <a class="v3-logo" href="../">yorozu-craft</a>
+    <div class="yt-search" role="search" data-base="/" data-lazy>
+      <label for="yt-q" class="visually-hidden">何に困っていますか</label>
+      <div class="yt-row"><input id="yt-q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="yt-q-list" autocomplete="off" enterkeyhint="go" placeholder="親の医療費が高い、年末調整"><button type="button" class="yt-go">探す</button></div>
+      <ul id="yt-q-list" role="listbox" aria-label="道具の候補" hidden></ul>
+      <p class="yt-status visually-hidden" aria-live="polite"></p>
+      <p class="yt-empty" hidden>見つかりません。<a href="/all/">すべての道具を見る</a></p>
+    </div>
   </header>
 
-  <main class="app-main">
+  <main class="v3-sheet">
+
+    <div class="v3-out">
+      <h1>席替え・座席表の作成</h1>
+      <p>教室や宴会の席を、条件つきのくじで決めます。</p>
+    </div>
 
     <div id="shared-banner" class="card notice" hidden>
       <p id="shared-msg"></p>
@@ -93,7 +105,8 @@
     </section>
 
     <section class="card" aria-labelledby="h-board" id="sec-run">
-      <h2 id="h-board"><span class="step">2</span>座席表（席をタップで固定）</h2>
+      <h2 id="h-board"><span class="step">2</span>座席表</h2>
+      <p class="board-note">席をタップで固定</p>
       <div id="tray-wrap" hidden>
         <p id="tray-head" class="tray-head"></p>
         <div id="tray" class="tray" role="group" aria-labelledby="tray-head"></div>
@@ -122,7 +135,7 @@
           <button type="button" id="pins-clear" class="btn">固定をすべて外す</button>
         </p>
         <p id="decide-msg" class="small" aria-live="polite"></p>
-        <p class="small"><a href="../print-help.html">スマホで印刷するには →</a></p>
+        <p class="small"><a href="../print-help.html">スマホで印刷するには</a></p>
         <p id="next-step" class="next-step" hidden><a href="../easy-split/">当日の精算は割り勘（多め・少なめ）で。幹事 0 円・2 次会の合算も</a></p>
       </div>
 
@@ -157,7 +170,7 @@
       </details>
     </section>
 
-    <details class="card fold" id="d-layout">
+    <details class="card" id="d-layout">
       <summary><h2 id="h-layout">席の並び</h2><span id="layout-summary" class="fold-state"></span></summary>
       <div class="seg" role="radiogroup" aria-label="使う場面">
         <label><input type="radio" name="mode" value="class" checked> 教室</label>
@@ -195,7 +208,7 @@
       <p id="seat-count" class="small"></p>
     </details>
 
-    <details class="card fold" id="d-cons">
+    <details class="card" id="d-cons">
       <summary><h2 id="h-cons">条件</h2><span id="cons-summary" class="fold-state"></span></summary>
       <label class="check"><input type="checkbox" id="avoid-seat"> 前回と同じ席を避ける</label>
       <label class="check"><input type="checkbox" id="avoid-nb"> 前回と同じとなりを避ける</label>
@@ -211,7 +224,7 @@
       <p class="hint">特定の席に決めたい人は、座席表でその席をタップして置きます。隣にしない・隣にしたい 2 人は「組の条件」で。</p>
     </details>
 
-    <details class="card fold" id="d-print">
+    <details class="card" id="d-print">
       <summary><h2 id="h-print">印刷（A4 横）</h2></summary>
       <div class="grid-fields">
         <div class="field">
@@ -229,10 +242,10 @@
       <label class="check"><input type="checkbox" id="print-credit" checked> 紙の下に「yorozu-craft.com/sekigae/print/ で作成」と小さく入れる</label>
       <p class="hint">席を決める前に印刷すると、固定した人の名前と席の番号だけの座席表になります（手書き用）。教卓の向きは「席の並び」の設定のとおりです。</p>
       <p><button type="button" id="print2" class="btn">印刷する</button></p>
-      <p class="small"><a href="../print-help.html">スマホで印刷するには →</a></p>
+      <p class="small"><a href="../print-help.html">スマホで印刷するには</a></p>
     </details>
 
-    <details class="card fold" id="d-save">
+    <details class="card" id="d-save">
       <summary><h2 id="h-save">記録・共有・バックアップ</h2></summary>
       <h3 class="sub">これまでの席（新しい順・10 件まで）</h3>
       <ol id="history" class="history"></ol>
@@ -257,7 +270,7 @@
     </details>
 
     <!-- about-tool: 道具の説明（使い方ページの要約。WRITING 1 章） -->
-    <details class="about-tool card fold" id="about-tool">
+    <details class="about-tool card" id="about-tool">
       <summary>この道具について（使い方・できること・注意）</summary>
       <h3>席替え・席順くじでできること</h3>
       <p>教室の座席表を作り、くじで席替えをします。宴会・飲み会のテーブルの席決めにも使えます。決まった席順は大画面で発表したり、A4 横の座席表に印刷したりできます。</p>
@@ -273,11 +286,11 @@
       <p>名簿と記録はこの端末のブラウザにだけ保存され、外部には送信されません。共有リンクには、チェックを入れたときだけ名前が入ります。配慮が必要な子の席は、置くか条件で指定したうえで、最後は先生が確かめてください。</p>
     </details>
 
-    <p class="small center"><a href="./guide.html">使い方・条件の付け方・大画面のコツ・よくある質問</a></p>
+    <p class="small"><a href="./guide.html">使い方・条件の付け方・大画面のコツ・よくある質問</a></p>
 
   </main>
 
-  <footer class="app-footer">
+  <footer class="v3-foot">
     <nav class="footer-nav" aria-label="フッターナビゲーション">
       <ul>
         <li><a href="../">yorozu-craft トップ</a></li><!-- yorozu-foot:begin genre li --><!-- yorozu-foot:end -->
@@ -345,6 +358,7 @@
   <script src="./calc.js"></script>
   <script src="./reset-storage.js"></script>
   <script src="./main.js"></script>
+  <script src="./screen-v3.js"></script>
   <!-- Cloudflare Web Analytics（Cookie を使わないアクセス解析） --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b79bf821e1fd4b6683866d493b1de426"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
