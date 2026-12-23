@@ -150,7 +150,6 @@ p.small > a:only-child { display: inline-flex; align-items: center; min-height: 
    席替え・席順くじ
    =========================== */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.center { text-align: center; }
 .hint { font-size: var(--fs-s); color: var(--muted); margin: var(--sp-1) 0; }
 .step {
   display: inline-block; min-width: 1.5em; height: 1.5em; line-height: 1.5em; margin-right: 0.4em;
@@ -246,7 +245,6 @@ button.seat { cursor: pointer; }
 .group-row { align-items: center; margin-bottom: var(--sp-3); }
 .group-row > label { font-weight: 700; margin: 0; }
 .group-row select { flex: 1 1 8rem; max-width: 14rem; }
-details.mini > summary { display: flex; align-items: center; }
 details.mini[open] { flex-basis: 100%; }
 #d-reveal { margin-top: var(--sp-3); border-top: 1px solid var(--border); }
 
@@ -284,12 +282,6 @@ body.dragging-seat, body.dragging-seat * { cursor: grabbing !important; }
 .scope-row select { flex: 1 1 10rem; }
 
 /* 折りたたみのカード（席の並び・条件・印刷・記録） */
-details.card.fold > summary { list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); }
-details.card.fold > summary::-webkit-details-marker { display: none; }
-details.card.fold > summary::before { content: '▸'; color: var(--muted); }
-details.card.fold[open] > summary::before { content: '▾'; }
-details.card.fold > summary h2 { display: inline; margin: 0; }
-details.card.fold[open] > summary { margin-bottom: var(--sp-3); border-bottom: 1px solid var(--border); padding-bottom: var(--sp-2); }
 .fold-state { font-size: var(--fs-s); font-weight: 400; color: var(--muted); }
 
 /* 名前を選ぶ（dialog） */
@@ -336,6 +328,55 @@ body.stage-open { overflow: hidden; }
 .stage-msg { text-align: center; font-size: var(--fs-s); color: var(--muted); min-height: 1.2em; }
 .stage-msg.error { color: var(--error); font-size: var(--fs-l); }
 
+/* ===========================
+   v3 の皮（skin-v3.css）の上に置く、この画面だけの形（main.v3-sheet。yorozu-plans D2215 の 6: 並びは変えず、色・字・面だけ）
+   題は墨の面、節は箱で囲まず 1px の線で区切る。961px 以上は、左に節の見出し、右に中身
+   =========================== */
+@media screen {
+  .v3-sheet { padding: 0 var(--gut) 40px; }
+  .v3-sheet > .v3-out { margin: 0 calc(-1 * var(--gut)) var(--sp-4); padding: 10px var(--gut) 12px; }
+  .v3-sheet h1 { font-size: 19px; line-height: 1.45; }
+  .v3-sheet > .v3-out p { font-size: 15px; max-width: 46em; }
+  .v3-sheet > .card { border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; margin: 0; padding: var(--sp-6) 0; }
+  .v3-sheet > section.card:first-of-type { border-top: 0; padding-top: 0; }
+  .v3-sheet .card > h2 { font-size: 22px; }
+  .board-note { color: var(--muted); font-size: 15px; }
+  .v3-sheet > details.card { padding-block: 0; }
+  .v3-sheet > details.card[open] { padding-bottom: var(--sp-6); }
+  .v3-sheet > details.card > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-3); min-height: 60px; padding: 10px 36px 10px 0; position: relative; font-size: 18px; line-height: 1.45; list-style: none; }
+  .v3-sheet > details.card > summary h2 { font-size: 18px; line-height: 1.45; margin: 0; }
+  .v3-sheet > details.card > summary::-webkit-details-marker { display: none; }
+  .v3-sheet > details.card > summary::after { content: "＋" / ""; position: absolute; right: 0; top: 50%; translate: 0 -50%; font-weight: 700; }
+  .v3-sheet > details.card[open] > summary::after { content: "−" / ""; }
+  .v3-sheet details:not(.card) > summary { display: flex; align-items: center; gap: var(--sp-2); list-style: none; }
+  .v3-sheet details:not(.card) > summary::-webkit-details-marker { display: none; }
+  .v3-sheet details:not(.card) > summary::after { content: "＋" / ""; font-weight: 700; }
+  .v3-sheet details:not(.card)[open] > summary::after { content: "−" / ""; }
+  .v3-sheet .about-tool ul { padding-left: 1.3em; }
+  .v3-sheet .btn-primary { min-height: 52px; padding-inline: var(--sp-6); font-size: 18px; }
+}
+@media screen and (max-width: 960px) {
+  .v3-sheet > section.card { padding: var(--sp-4) 0; position: relative; }
+  .v3-sheet .card > h2 { margin-bottom: var(--sp-2); }
+  .board-note { position: absolute; right: 0; top: var(--sp-4); line-height: 30px; }   /* 見出しと同じ行の右 */
+}
+@media screen and (min-width: 961px) {
+  .v3-sheet { --side: clamp(240px, 27vw, 420px); }
+  .v3-sheet > .v3-out { padding-block: 28px 30px; margin-bottom: 40px; }
+  .v3-sheet h1 { font-size: clamp(30px, 3.3vw, 46px); line-height: 1.22; letter-spacing: -0.02em; }
+  .v3-sheet > .v3-out p { font-size: 18px; margin-top: var(--sp-2); }
+  .v3-sheet > .card { padding-left: var(--side); position: relative; }
+  .v3-sheet > .card > h2 { position: absolute; left: 0; width: calc(var(--side) - 48px); font-size: 26px; }
+  .v3-sheet > .card > :not(h2, summary) { max-width: 840px; }
+  .v3-sheet > details.card > summary { margin-left: calc(-1 * var(--side)); }
+}
+/* 墨の面が、暗い表示の地に溶けない色 */
+@media screen and (prefers-color-scheme: dark) { html:has(.v3-sheet) { --field: #323d45; } }
+@media screen {
+  .v3-sheet .run-row { margin-top: var(--sp-3); }
+  .v3-sheet .front-bar { font-size: 15px; }
+}
+
 /* 印刷するもの（画面では出さない） */
 .print-area { display: none; }
 
@@ -343,7 +384,12 @@ body.stage-open { overflow: hidden; }
 @media print {
   html, body { background: #fff !important; color: #000 !important; margin: 0; padding: 0; }
   body.tool-page > :not(.print-area) { display: none !important; }
-  .print-area { display: block; }
+  /* 紙の字は、画面の皮（v3）に替えても同じ */
+  .print-area {
+    display: block; font-family: "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    font-size: 16px; line-height: 1.7; word-break: normal; overflow-wrap: normal; --radius: 6px;
+  }
+  .p-head h1 { font-weight: 800; line-height: 1.4; }
   .sheet {
     width: 297mm; height: 209.5mm; padding: 9mm 12mm 7mm; display: flex; flex-direction: column;
     break-after: page; page-break-after: always; overflow: hidden; color: #000; background: #fff;
