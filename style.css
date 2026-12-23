@@ -334,12 +334,13 @@ body.stage-open { overflow: hidden; }
    =========================== */
 @media screen {
   .v3-sheet { padding: 0 var(--gut) 40px; }
-  .v3-sheet > .v3-out { margin: 0 calc(-1 * var(--gut)) var(--sp-6); padding: 14px var(--gut) 18px; }
+  .v3-sheet > .v3-out { margin: 0 calc(-1 * var(--gut)) var(--sp-4); padding: 10px var(--gut) 12px; }
   .v3-sheet h1 { font-size: 19px; line-height: 1.45; }
   .v3-sheet > .v3-out p { font-size: 15px; max-width: 46em; }
   .v3-sheet > .card { border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; margin: 0; padding: var(--sp-6) 0; }
   .v3-sheet > section.card:first-of-type { border-top: 0; padding-top: 0; }
   .v3-sheet .card > h2 { font-size: 22px; }
+  .board-note { color: var(--muted); font-size: 15px; }
   .v3-sheet > details.card { padding-block: 0; }
   .v3-sheet > details.card[open] { padding-bottom: var(--sp-6); }
   .v3-sheet > details.card > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-3); min-height: 60px; padding: 10px 36px 10px 0; position: relative; font-size: 18px; line-height: 1.45; list-style: none; }
@@ -353,6 +354,11 @@ body.stage-open { overflow: hidden; }
   .v3-sheet details:not(.card)[open] > summary::after { content: "−" / ""; }
   .v3-sheet .about-tool ul { padding-left: 1.3em; }
   .v3-sheet .btn-primary { min-height: 52px; padding-inline: var(--sp-6); font-size: 18px; }
+}
+@media screen and (max-width: 960px) {
+  .v3-sheet > section.card { padding: var(--sp-4) 0; position: relative; }
+  .v3-sheet .card > h2 { margin-bottom: var(--sp-2); }
+  .board-note { position: absolute; right: 0; top: var(--sp-4); line-height: 30px; }   /* 見出しと同じ行の右 */
 }
 @media screen and (min-width: 961px) {
   .v3-sheet { --side: clamp(240px, 27vw, 420px); }

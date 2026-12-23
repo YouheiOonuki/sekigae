@@ -23,6 +23,10 @@ test('並びは 名簿 → 座席表 → 席替えする → 席の並び → �
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
 });
 
+test('見出しは「座席表」だけ。「席をタップで固定」は右の補足', () => {
+  assert.match(html, /<h2 id="h-board"><span class="step">2<\/span>座席表<\/h2>\s*<p class="board-note">席をタップで固定<\/p>/);
+});
+
 test('主のボタンは「席替えする」だけ', () => {
   assert.deepEqual([...html.matchAll(/<button[^>]*btn-primary[^>]*>([^<]*)/g)].map((m) => m[1]), ['席替えする']);
 });
