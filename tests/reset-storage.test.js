@@ -1,4 +1,4 @@
-// 「保存した内容をすべて消す（初期状態に戻す）」ボタン（reset-storage.js。yorozu-plans ROADMAP K123）のテスト
+// 「保存したデータをすべて削除（初期状態に戻す）」ボタン（reset-storage.js。yorozu-plans ROADMAP K123）のテスト
 // 正本は youheioonuki.github.io の tools/common/reset-storage.test.js。このファイルは repo の値を持たない（yorozu-plans D683・Q-882）。
 // repo の値は、同じフォルダの reset-storage.values.json だけが持つ。ページのボタンの値は、その値と 1 字まで突き合わせる（ページの値が誤っていたら落ちる）
 //   src          … reset-storage.js の場所（repo の最上位から）。require と、埋め込みの元の両方に使う
@@ -101,7 +101,7 @@ test('localStorage を使うページには、消すボタンと reset-storage.j
     const legacy = /\bdata-reset-legacy="([^"]*)"/.exec(btn[0]);
     assert.deepEqual(legacy ? R.splitList(legacy[1]) : [], V.pageLegacy[rel] || V.legacy, rel + ' の旧キー');
     const label = btn[2].replace(/<[^>]+>/g, '').trim();
-    assert.ok(label === '保存した内容をすべて消す（初期状態に戻す）' || label === 'Delete everything saved (reset)', rel + ' の文言: ' + label);
+    assert.ok(label === '保存したデータをすべて削除（初期状態に戻す）' || label === 'Delete everything saved (reset)', rel + ' の文言: ' + label);
     if (V.inline.includes(rel)) {
       assert.ok(fs.readFileSync(path.join(ROOT, V.src), 'utf8').includes(INLINE_MARK));
       assert.ok(html.includes(INLINE_MARK), rel + ' に ' + V.src + ' が埋め込まれていない');
