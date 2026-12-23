@@ -16,7 +16,7 @@ const firstP = html => {
 const PAGES = [
   ["guide.html",
     "名簿を貼り、決めたい席だけ先に置くと、残りの人の席をくじで決めます。",
-    "▶ 座席表を作る・席替え を使う"],
+    "▶ 席替え・座席表の作成 を使う"],
 ];
 
 for (const [file, answer, link] of PAGES) {

@@ -1,5 +1,5 @@
 // ===========================
-// 保存した内容をすべて消す（初期状態に戻す）— yorozu-craft の全ツール共通（yorozu-plans ROADMAP K123）
+// 保存したデータをすべて削除（初期状態に戻す）— yorozu-craft の全ツール共通（yorozu-plans ROADMAP K123）
 // <button type="button" data-reset-storage="<リポジトリ名>_"> を押すと、確認を 1 回出してから、
 // その接頭辞で始まる localStorage のキー（と data-reset-legacy に並べた接頭辞なしの旧キー）だけを消し、
 // ページを読み直して初期状態に戻す。全ツールが同じオリジン（yorozu-craft.com）なので、ほかのツールのキーは消さない。
@@ -41,7 +41,7 @@
   root.ResetStorage = api;
 
   var MSG = {
-    ja: 'このツールがこの端末に保存した内容（入力・履歴・設定）をすべて消して、初期状態に戻します。消した内容は元に戻せません。よろしいですか？',
+    ja: 'このツールがこの端末に保存したデータ（入力・履歴・設定）をすべて削除して、初期状態に戻します。削除したデータは元に戻せません。よろしいですか？',
     en: 'Delete everything this tool has saved in this browser (inputs, history, settings) and reset it to the initial state? This cannot be undone.',
   };
 

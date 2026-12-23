@@ -25,7 +25,7 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "座席表を作る・席替え",
+    "name": "席替え・座席表の作成",
     "description": "教室の席替えと宴会の席決めを、条件つきのくじで。前回と同じ席を避ける・隣にしない組・前の席の指定、大画面で発表、座席表を印刷、共有リンクをコピー。",
     "url": "https://yorozu-craft.com/sekigae/",
     "applicationCategory": "UtilitiesApplication",
@@ -46,7 +46,7 @@
 <body class="tool-page">
 
   <header class="app-header">
-    <h1>座席表を作る・席替え</h1>
+    <h1>席替え・座席表の作成</h1>
     <p class="subtitle">席をタップして人を置き、残りは条件つきのくじで決めます。教室にも宴会にも。</p>
   </header>
 
@@ -117,13 +117,13 @@
         <p class="btn-row" id="result-actions">
           <button type="button" id="decide" class="btn">この席で決定（記録する）</button>
           <button type="button" id="swap" class="btn" aria-pressed="false">2 人を入れ替える</button>
-          <button type="button" id="show-stage" class="btn">大画面で見せる</button>
+          <button type="button" id="show-stage" class="btn">全画面で表示</button>
           <button type="button" id="print" class="btn">座席表を印刷</button>
           <button type="button" id="pins-clear" class="btn">固定をすべて外す</button>
         </p>
         <p id="decide-msg" class="small" aria-live="polite"></p>
         <p class="small"><a href="../print-help.html">スマホで印刷するには →</a></p>
-        <p id="next-step" class="next-step" hidden><a href="../easy-split/">当日の精算は傾斜割り勘で（幹事 0 円・2 次会の合算も）</a></p>
+        <p id="next-step" class="next-step" hidden><a href="../easy-split/">当日の精算は割り勘（多め・少なめ）で。幹事 0 円・2 次会の合算も</a></p>
       </div>
 
       <div class="pairs-box">
@@ -151,7 +151,7 @@
               <option value="list">1 人ずつ（名簿の順）</option>
             </select>
           </div>
-          <label class="check"><input type="checkbox" id="sound"> 効果音を鳴らす</label>
+          <label class="check"><input type="checkbox" id="sound"> 効果音を再生する</label>
         </div>
         <p class="hint">固定（ピン）の人は、はじめから出ています。</p>
       </details>
@@ -189,7 +189,7 @@
 
       <div id="party-panel" hidden>
         <ul id="tables" class="table-list"></ul>
-        <p><button type="button" id="table-add" class="btn">テーブルを足す</button></p>
+        <p><button type="button" id="table-add" class="btn">テーブルを追加</button></p>
         <p class="hint">1 つのテーブルは向かい合わせの 2 列です（奥の列に半分、手前に残り）。</p>
       </div>
       <p id="seat-count" class="small"></p>
@@ -206,7 +206,7 @@
         <h3 class="sub">前の席・後ろの席にしたい人 <span class="badge" id="n-zone"></span></h3>
         <p class="hint">目の見え方・聞こえ方や、背の高さなどに。「前から 2」なら、前から 2 番目の並びまでのどこかになります。</p>
         <ul id="zone-list" class="rows"></ul>
-        <p><button type="button" id="zone-add" class="btn">指定を足す</button></p>
+        <p><button type="button" id="zone-add" class="btn">指定を追加</button></p>
       </div>
       <p class="hint">特定の席に決めたい人は、座席表でその席をタップして置きます。隣にしない・隣にしたい 2 人は「組の条件」で。</p>
     </details>
@@ -250,7 +250,7 @@
         <!-- 保存内容のファイルへの書き出し・読み込み（README「ツールを追加するとき」20） -->
         <button type="button" id="backup-export" class="btn">ファイルに書き出す</button>
         <button type="button" id="backup-import" class="btn">ファイルから読み込む</button>
-        <button type="button" class="btn" data-reset-storage="sekigae_">保存した内容をすべて消す（初期状態に戻す）</button>
+        <button type="button" class="btn" data-reset-storage="sekigae_">保存したデータをすべて削除（初期状態に戻す）</button>
       </p>
       <input type="file" id="backup-file" accept=".json,application/json" hidden>
       <p id="backup-msg" class="small" aria-live="polite"></p>
