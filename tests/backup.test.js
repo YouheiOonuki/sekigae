@@ -90,7 +90,7 @@ test('parseBackup: 項目が欠けている・形が違うものは断る', () =
   cases.forEach((c, i) => refused(parseBackup(JSON.stringify(c), TOOL, REQUIRED), null, null, 'case ' + i));
 });
 
-test('parseBackup: 新しい版の形式は、その旨を伝えて断る', () => {
+test('parseBackup: 新しいバージョンの形式は、その旨を伝えて断る', () => {
   const r = parseBackup(JSON.stringify(Object.assign(buildBackup(TOOL, DATA), { version: 2 })), TOOL, REQUIRED);
-  refused(r, /新しい版/, 'newer');
+  refused(r, /新しいバージョン/, 'newer');
 });
