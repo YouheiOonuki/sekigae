@@ -1123,24 +1123,41 @@
       }
       return;
     }
-    var sh = el('div', 'sheet chart');
-    var head = el('div', 'p-head');
-    head.appendChild(el('h1', null, title));
-    head.appendChild(el('span', null, U.printDate(new Date())));
-    sh.appendChild(head);
-    var body = el('div', 'p-body seat-grid print');
+    function chartSheet() {
+      var sh = el('div', 'sheet chart');
+      var head = el('div', 'p-head');
+      head.appendChild(el('h1', null, title));
+      head.appendChild(el('span', null, U.printDate(new Date())));
+      sh.appendChild(head);
+      var body = sh.appendChild(el('div', 'p-body seat-grid print'));
+      footer(sh);
+      area.appendChild(sh);
+      return body;
+    }
+    var body = chartSheet();
     // 決める前は席の番号だけ（固定した人がいれば、その名前も）。決めたあとは全員
     drawSeats(body, { layout: L, names: res || Object.keys(by).length ? invert(by) : null, emptyText: res ? U.emptySeat : '' });
-    sh.appendChild(body);
-    footer(sh);
-    area.appendChild(sh);
+    if (L.mode === 'party') splitTables(area, body, chartSheet);
     // 名前の大きさ（mm）: 席の幅・高さと名前の長さから
     var cw = L.mode === 'class' ? 265 / L.cls.cols : 29;
     var ch = L.mode === 'class' ? 150 / L.cls.rows : 16;
-    body.querySelectorAll('.seat .nm').forEach(function (nm) {
+    area.querySelectorAll('.seat .nm').forEach(function (nm) {
       var len = nm.parentNode.classList.contains('empty') ? 5 : Math.max(2, nm.textContent.length);
       nm.style.fontSize = Math.max(2.6, Math.min(cw * 0.85 / len, ch * 0.42, 12)).toFixed(2) + 'mm';
     });
+  }
+  // テーブルが 1 枚に入らない時は、入らない段から次の紙へ送る
+  function splitTables(area, body, chartSheet) {
+    area.classList.add('is-measure');
+    for (;;) {
+      var bottom = body.getBoundingClientRect().bottom + 1;
+      var rest = Array.prototype.filter.call(body.querySelectorAll('.tbl'), function (t) { return t.getBoundingClientRect().bottom > bottom; });
+      if (!rest.length || !rest[0].previousElementSibling) break;
+      body = chartSheet();
+      var wrap = body.appendChild(el('div', 'tables'));
+      rest.forEach(function (t) { wrap.appendChild(t); });
+    }
+    area.classList.remove('is-measure');
   }
   function savePrintPrefs() {
     var pr = store.get('print', {}) || {};

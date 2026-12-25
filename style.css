@@ -379,43 +379,46 @@ body.stage-open { overflow: hidden; }
 
 /* 印刷するもの（画面では出さない） */
 .print-area { display: none; }
+/* 1 枚に入る分を測る間（main.js の splitTables）も、紙と同じ値で組む */
+.print-area.is-measure { display: block; position: absolute; left: 0; top: 0; visibility: hidden; }
+/* 紙の字は、画面の皮（v3）に替えても同じ */
+.print-area {
+  font-family: "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  font-size: 16px; line-height: 1.7; word-break: normal; overflow-wrap: normal; --radius: 6px;
+}
+.p-head h1 { font-weight: 800; line-height: 1.4; }
+.sheet {
+  width: 297mm; height: 209.5mm; padding: 9mm 12mm 7mm; display: flex; flex-direction: column;
+  break-after: page; page-break-after: always; overflow: hidden; color: #000; background: #fff;
+}
+.sheet:last-child { break-after: auto; page-break-after: auto; }
+.p-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3mm; }
+.p-head h1 { font-size: 6mm; }
+.p-head span { font-size: 3.5mm; }
+.p-body { flex: 1; min-height: 0; display: flex; flex-direction: column; --aisle: 5mm; }
+.p-body .cgrid { flex: 1; min-height: 0; gap: 1.6mm; }
+.p-body .seat { min-height: 0; border: 0.35mm solid #333; border-radius: 1.5mm; background: #fff; color: #000; }
+.p-body .seat .no { font-size: 2.4mm; color: #555; top: 0.5mm; left: 1mm; }
+.p-body .seat .nm { padding-top: 1.2mm; }
+.p-body .seat.empty .nm { color: #888; }
+.p-body .front-bar { background: #eee; color: #000; border: 0.4mm solid #333; font-size: 4mm; margin: 0 30% 3mm; padding: 0.8mm; }
+.p-body .front-bar.bottom { margin: 3mm 30% 0; }
+.p-body .tables { gap: 5mm; align-content: flex-start; }
+.p-body .tbl { background: #fff; border: 0.35mm solid #333; padding: 2mm; }
+.p-body .tbl-name { color: #000; font-size: 4mm; }
+.p-body .tbl-side { grid-template-columns: repeat(var(--n), 31mm); gap: 1.2mm; }
+.p-body .tbl-side .seat { height: 16mm; }
+.p-body .tbl-board { background: #ccc; height: 4mm; }
+.p-credit { font-size: 2.6mm; color: #555; text-align: right; margin-top: 2mm; }
+.slip-grid { flex: 1; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(5, 1fr); }
+.slip { border: 0.3mm dashed #888; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.slip-no { font-size: 13mm; font-weight: 700; line-height: 1.1; }
+.slip-sub { font-size: 2.8mm; color: #444; }
 
 @page { size: A4 landscape; margin: 0; }
 @media print {
   html, body { background: #fff !important; color: #000 !important; margin: 0; padding: 0; }
   body.tool-page > :not(.print-area) { display: none !important; }
-  /* 紙の字は、画面の皮（v3）に替えても同じ */
-  .print-area {
-    display: block; font-family: "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
-    font-size: 16px; line-height: 1.7; word-break: normal; overflow-wrap: normal; --radius: 6px;
-  }
-  .p-head h1 { font-weight: 800; line-height: 1.4; }
-  .sheet {
-    width: 297mm; height: 209.5mm; padding: 9mm 12mm 7mm; display: flex; flex-direction: column;
-    break-after: page; page-break-after: always; overflow: hidden; color: #000; background: #fff;
-  }
-  .sheet:last-child { break-after: auto; page-break-after: auto; }
-  .p-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3mm; }
-  .p-head h1 { font-size: 6mm; }
-  .p-head span { font-size: 3.5mm; }
-  .p-body { flex: 1; min-height: 0; display: flex; flex-direction: column; --aisle: 5mm; }
-  .p-body .cgrid { flex: 1; min-height: 0; gap: 1.6mm; }
-  .p-body .seat { min-height: 0; border: 0.35mm solid #333; border-radius: 1.5mm; background: #fff; color: #000; }
-  .p-body .seat .no { font-size: 2.4mm; color: #555; top: 0.5mm; left: 1mm; }
-  .p-body .seat .nm { padding-top: 1.2mm; }
-  .p-body .seat.empty .nm { color: #888; }
-  .p-body .front-bar { background: #eee; color: #000; border: 0.4mm solid #333; font-size: 4mm; margin: 0 30% 3mm; padding: 0.8mm; }
-  .p-body .front-bar.bottom { margin: 3mm 30% 0; }
-  .p-body .tables { gap: 5mm; align-content: flex-start; }
-  .p-body .tbl { background: #fff; border: 0.35mm solid #333; padding: 2mm; }
-  .p-body .tbl-name { color: #000; font-size: 4mm; }
-  .p-body .tbl-side { grid-template-columns: repeat(var(--n), 31mm); gap: 1.2mm; }
-  .p-body .tbl-side .seat { height: 16mm; }
-  .p-body .tbl-board { background: #ccc; height: 4mm; }
-  .p-credit { font-size: 2.6mm; color: #555; text-align: right; margin-top: 2mm; }
-  .slip-grid { flex: 1; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(5, 1fr); }
-  .slip { border: 0.3mm dashed #888; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .slip-no { font-size: 13mm; font-weight: 700; line-height: 1.1; }
-  .slip-sub { font-size: 2.8mm; color: #444; }
+  .print-area { display: block; }
 }
 .stage:focus { outline: none; }
