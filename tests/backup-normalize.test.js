@@ -37,7 +37,7 @@ test('画面の文（text.js の TEXT.backup）: 断った理由ごとに伝え�
   const b = (tool, extra) => JSON.stringify(Object.assign(buildBackup(tool, { data: { current: 'g1', groups: [newGroup('g1', '3年2組')] } }), extra));
   assert.match(msg(parseBackup(b('other-tool'), TOOL, REQUIRED)), /ほかのツール（other-tool）/);
   assert.match(msg(parseBackup('{"tool": "' + TOOL, TOOL, REQUIRED)), /読み取れませんでした/);
-  assert.match(msg(parseBackup(b(TOOL, { version: 2 }), TOOL, REQUIRED)), /新しい版/);
+  assert.match(msg(parseBackup(b(TOOL, { version: 2 }), TOOL, REQUIRED)), /新しいバージョン/);
   for (const r of [parseBackup(b(TOOL, { version: '1' }), TOOL, REQUIRED), parseBackup(b(TOOL, { data: {} }), TOOL, REQUIRED)]) {
     assert.equal(r.ok, false);
     assert.ok(msg(r).length > 0, r.code);
